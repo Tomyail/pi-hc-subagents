@@ -78,13 +78,13 @@ function splitModel(model: string): { provider?: string; id: string } {
 
 function childArgv(agent: AgentDef, options: { task: string; model?: string; thinking?: string; sessionDir: string; parent: string }): string[] {
 	const argv = ["env", `${CHILD_ENV}=1`, `PI_HC_SUBAGENT_PARENT=${options.parent}`, "pi"];
-	const model = options.model ?? agent.model;
+	const model = options.model?.trim() || agent.model;
 	if (model) {
 		const { provider, id } = splitModel(model);
 		if (provider) argv.push("--provider", provider);
 		argv.push("--model", id);
 	}
-	const thinking = options.thinking ?? agent.thinking;
+	const thinking = options.thinking?.trim() || agent.thinking;
 	if (thinking) argv.push("--thinking", thinking);
 	if (agent.tools?.length) argv.push("--tools", agent.tools.join(","));
 	argv.push("--session-dir", options.sessionDir);
